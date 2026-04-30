@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>RecipeNest.API</RootNamespace>
+    <AssemblyName>RecipeNest.API</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Password hashing -->
+    <PackageReference Include="BCrypt.Net-Next"
+                      Version="4.0.3" />
+
+    <!-- JWT Bearer authentication -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer"
+                      Version="9.0.0" />
+
+    <!-- Entity Framework Core tooling (migrations, scaffolding) -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design"
+                      Version="9.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+    <!-- SQLite database provider -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite"
+                      Version="9.0.0" />
+
+    <!-- JWT token validation -->
+    <PackageReference Include="Microsoft.IdentityModel.Tokens"
+                      Version="8.3.0" />
+
+    <!-- Swagger / OpenAPI -->
+    <PackageReference Include="Swashbuckle.AspNetCore"
+                      Version="6.9.0" />
+
+    <!-- JWT token generation and parsing -->
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt"
+                      Version="8.3.0" />
+  </ItemGroup>
+
+</Project>

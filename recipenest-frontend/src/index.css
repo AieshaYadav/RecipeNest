@@ -1,0 +1,560 @@
+/*
+ * index.css — RecipeNest Global Stylesheet
+ * =========================================
+ * This file contains:
+ *  1. Google Fonts import
+ *  2. CSS Custom Properties (design tokens / variables)
+ *  3. CSS Reset
+ *  4. Base HTML element styles
+ *  5. Shared utility classes used across all pages
+ *  6. Shared navigation bar styles
+ *  7. Shared form element styles
+ *  8. Responsive breakpoints
+ *
+ * Technology: CSS (Cascading Style Sheets)
+ * Used by: All pages via import in main.jsx
+ */
+
+/* ============================================================
+   1. GOOGLE FONTS
+   Playfair Display  — display / heading font
+   DM Sans           — body / UI font
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+
+/* ============================================================
+   2. CSS CUSTOM PROPERTIES (Design Tokens)
+   Centralised colour palette and typography variables.
+   Changing a value here updates the entire application.
+   ============================================================ */
+:root {
+  /* Typography */
+  --font-display : 'Playfair Display', Georgia, serif;
+  --font-body    : 'DM Sans', system-ui, sans-serif;
+
+  /* Background layers — dark warm-neutral palette */
+  --bg-deep    : #0e0d0b;   /* page background */
+  --bg-card    : #181714;   /* card / panel background */
+  --bg-hover   : #1f1e1a;   /* hover state background */
+
+  /* Borders */
+  --border     : #2a2825;   /* subtle dividers */
+  --border-mid : #3a3835;   /* stronger borders */
+
+  /* Text colours */
+  --text       : #f0ece3;   /* primary text */
+  --text-muted : #857e72;   /* secondary / placeholder text */
+  --text-soft  : #b5ae9f;   /* body paragraph text */
+
+  /* Brand accent — saffron orange */
+  --accent      : #e8903a;
+  --accent-dark : #c97430;
+  --accent-soft : rgba(232, 144, 58, 0.13);
+
+  /* Semantic status colours */
+  --danger     : #ef4444;   /* errors, delete actions */
+  --success    : #22c55e;   /* confirmations, success messages */
+  --info       : #3b82f6;   /* informational */
+}
+
+
+/* ============================================================
+   3. CSS RESET
+   Removes inconsistent browser defaults so every element
+   starts from a predictable baseline.
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing : border-box;
+  margin     : 0;
+  padding    : 0;
+}
+
+
+/* ============================================================
+   4. BASE HTML ELEMENT STYLES
+   ============================================================ */
+
+/* Root element */
+html {
+  font-size         : 16px;
+  scroll-behavior   : smooth;
+  -webkit-font-smoothing : antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Body */
+body {
+  font-family : var(--font-body);
+  background  : var(--bg-deep);
+  color       : var(--text);
+  line-height : 1.6;
+  min-height  : 100vh;
+}
+
+/* Anchor tags — inherit colour, no underline by default */
+a {
+  color           : inherit;
+  text-decoration : none;
+}
+
+/* Buttons and inputs inherit the body font */
+button,
+input,
+textarea,
+select {
+  font-family : var(--font-body);
+}
+
+/* Form controls — shared base style */
+input,
+textarea,
+select {
+  color-scheme  : dark;
+  background    : var(--bg-deep);
+  border        : 1px solid var(--border);
+  border-radius : 10px;
+  color         : var(--text);
+  padding       : 0.7rem 1rem;
+  font-size     : 0.9rem;
+  outline       : none;
+  transition    : border-color 0.2s ease;
+  width         : 100%;
+}
+
+/* Focus ring — accent colour highlight */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color : var(--accent);
+}
+
+/* Dropdown option background */
+select option {
+  background : var(--bg-card);
+}
+
+/* Images are block-level and constrained */
+img {
+  display   : block;
+  max-width : 100%;
+}
+
+/* Textarea — allow vertical resize only */
+textarea {
+  resize : vertical;
+}
+
+/* Headings use the display font */
+h1, h2, h3, h4, h5, h6 {
+  font-family : var(--font-display);
+  line-height : 1.2;
+}
+
+
+/* ============================================================
+   5. SCROLLBAR STYLING (WebKit browsers: Chrome, Edge, Safari)
+   ============================================================ */
+::-webkit-scrollbar {
+  width : 6px;
+}
+::-webkit-scrollbar-track {
+  background : var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background    : var(--border-mid);
+  border-radius : 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background : var(--text-muted);
+}
+
+
+/* ============================================================
+   6. SHARED UTILITY CLASSES
+   Reusable classes available to all components and pages.
+   ============================================================ */
+
+/* Primary button — solid accent background */
+.btn-primary {
+  display         : inline-flex;
+  align-items     : center;
+  justify-content : center;
+  gap             : 0.4rem;
+  background      : var(--accent);
+  color           : #fff;
+  border          : none;
+  border-radius   : 10px;
+  padding         : 0.75rem 1.6rem;
+  font-size       : 0.9rem;
+  font-weight     : 700;
+  cursor          : pointer;
+  transition      : opacity 0.2s ease, transform 0.1s ease;
+  text-decoration : none;
+}
+.btn-primary:hover  { opacity: 0.88; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled {
+  opacity : 0.45;
+  cursor  : not-allowed;
+  transform: none;
+}
+
+/* Ghost button — transparent with border */
+.btn-ghost {
+  display         : inline-flex;
+  align-items     : center;
+  gap             : 0.4rem;
+  background      : none;
+  border          : 1px solid var(--border);
+  color           : var(--text-muted);
+  border-radius   : 10px;
+  padding         : 0.7rem 1.4rem;
+  font-size       : 0.9rem;
+  cursor          : pointer;
+  transition      : all 0.2s ease;
+  text-decoration : none;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--text-muted); }
+
+/* Skeleton loading animation — used by all pages */
+.skeleton {
+  background    : var(--bg-card);
+  border        : 1px solid var(--border);
+  border-radius : 16px;
+  animation     : skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+/* Loading spinner */
+.spinner {
+  width         : 40px;
+  height        : 40px;
+  border        : 3px solid var(--border);
+  border-top-color : var(--accent);
+  border-radius : 50%;
+  animation     : spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Centred loading / error screen */
+.center-screen {
+  display         : flex;
+  flex-direction  : column;
+  align-items     : center;
+  justify-content : center;
+  gap             : 1rem;
+  padding         : 6rem 2rem;
+  color           : var(--text-muted);
+}
+
+/* Recipe card grid — used by Dashboard, ChefProfile, MyRecipes */
+.recipe-grid {
+  display               : grid;
+  grid-template-columns : repeat(auto-fill, minmax(280px, 1fr));
+  gap                   : 1.5rem;
+}
+
+/* Empty state — centred message when no data */
+.empty-state {
+  display         : flex;
+  flex-direction  : column;
+  align-items     : center;
+  justify-content : center;
+  gap             : 0.75rem;
+  padding         : 5rem 2rem;
+  text-align      : center;
+  color           : var(--text-muted);
+}
+.empty-state h3 { color: var(--text); font-size: 1.4rem; }
+
+/* Toast notification — appears at bottom of screen */
+.toast {
+  position      : fixed;
+  bottom        : 2rem;
+  left          : 50%;
+  transform     : translateX(-50%);
+  background    : var(--bg-card);
+  border        : 1px solid var(--border-mid);
+  color         : var(--text);
+  padding       : 0.75rem 1.5rem;
+  border-radius : 12px;
+  font-size     : 0.88rem;
+  box-shadow    : 0 8px 30px rgba(0, 0, 0, 0.35);
+  animation     : toast-slide-up 0.3s ease;
+  z-index       : 1000;
+  white-space   : nowrap;
+}
+
+@keyframes toast-slide-up {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+
+/* ============================================================
+   7. SHARED NAVIGATION BAR
+   Used by Navbar.jsx — every authenticated page uses this nav.
+   ============================================================ */
+.site-nav {
+  display         : flex;
+  align-items     : center;
+  justify-content : space-between;
+  padding         : 0.9rem 2rem;
+  background      : var(--bg-card);
+  border-bottom   : 1px solid var(--border);
+  position        : sticky;
+  top             : 0;
+  z-index         : 200;
+  backdrop-filter : blur(12px);
+  gap             : 1rem;
+}
+
+/* Brand logo in nav */
+.site-nav .nav-logo {
+  font-family     : var(--font-display);
+  font-size       : 1.4rem;
+  color           : var(--accent);
+  font-weight     : 700;
+  white-space     : nowrap;
+  text-decoration : none;
+}
+
+/* Centre navigation links */
+.site-nav .nav-links {
+  display         : flex;
+  align-items     : center;
+  gap             : 1.5rem;
+  flex            : 1;
+  justify-content : center;
+}
+
+.site-nav .nav-links a {
+  color           : var(--text-muted);
+  font-size       : 0.88rem;
+  font-weight     : 500;
+  transition      : color 0.2s ease;
+  white-space     : nowrap;
+  text-decoration : none;
+}
+
+.site-nav .nav-links a:hover,
+.site-nav .nav-links a.active {
+  color : var(--text);
+}
+
+/* Right-side action buttons */
+.site-nav .nav-actions {
+  display     : flex;
+  align-items : center;
+  gap         : 0.75rem;
+}
+
+/* "+ New Recipe" button in nav */
+.site-nav .nav-add {
+  background      : var(--accent);
+  color           : #fff;
+  border-radius   : 8px;
+  padding         : 0.45rem 1rem;
+  font-size       : 0.82rem;
+  font-weight     : 700;
+  transition      : opacity 0.2s ease;
+  white-space     : nowrap;
+  text-decoration : none;
+}
+.site-nav .nav-add:hover { opacity: 0.85; }
+
+/* Avatar circle linking to profile */
+.site-nav .nav-avatar {
+  width           : 34px;
+  height          : 34px;
+  border-radius   : 50%;
+  background      : var(--accent-soft);
+  color           : var(--accent);
+  border          : 2px solid var(--accent);
+  display         : flex;
+  align-items     : center;
+  justify-content : center;
+  font-weight     : 700;
+  font-size       : 0.82rem;
+  text-decoration : none;
+  flex-shrink     : 0;
+  overflow        : hidden;
+}
+.site-nav .nav-avatar img {
+  width      : 100%;
+  height     : 100%;
+  object-fit : cover;
+}
+
+/* Logout button */
+.site-nav .nav-logout {
+  background    : none;
+  border        : 1px solid var(--border);
+  color         : var(--text-muted);
+  border-radius : 8px;
+  padding       : 0.4rem 0.8rem;
+  font-size     : 0.82rem;
+  cursor        : pointer;
+  transition    : all 0.2s ease;
+  white-space   : nowrap;
+}
+.site-nav .nav-logout:hover {
+  border-color : var(--danger);
+  color        : var(--danger);
+}
+
+
+/* ============================================================
+   8. SHARED FORM SECTION STYLES
+   Used by AddRecipe, EditRecipe, EditProfile pages.
+   ============================================================ */
+
+/* Form page wrapper */
+.form-page {
+  min-height     : 100vh;
+  background     : var(--bg-deep);
+  padding-bottom : 4rem;
+}
+
+/* Centred form container */
+.form-container {
+  max-width      : 760px;
+  margin         : 0 auto;
+  padding        : 2rem;
+  display        : flex;
+  flex-direction : column;
+  gap            : 1.5rem;
+}
+
+/* Form section card */
+.form-section {
+  background     : var(--bg-card);
+  border         : 1px solid var(--border);
+  border-radius  : 16px;
+  padding        : 1.5rem;
+  display        : flex;
+  flex-direction : column;
+  gap            : 1rem;
+}
+
+/* Section heading inside a form card */
+.form-section-title {
+  font-family    : var(--font-display);
+  font-size      : 0.9rem;
+  color          : var(--accent);
+  text-transform : uppercase;
+  letter-spacing : 0.06em;
+  margin-bottom  : 0.25rem;
+}
+
+/* Individual field wrapper (label + input) */
+.field {
+  display        : flex;
+  flex-direction : column;
+  gap            : 0.35rem;
+}
+
+/* Field label */
+.field label {
+  font-size      : 0.75rem;
+  font-weight    : 600;
+  color          : var(--text-muted);
+  text-transform : uppercase;
+  letter-spacing : 0.05em;
+}
+
+/* Two-column layout inside form sections */
+.row-2 {
+  display               : grid;
+  grid-template-columns : 1fr 1fr;
+  gap                   : 1rem;
+}
+
+/* Three-column layout inside form sections */
+.row-3 {
+  display               : grid;
+  grid-template-columns : 1fr 1fr 1fr;
+  gap                   : 1rem;
+}
+
+/* Stack to single column on small screens */
+@media (max-width: 580px) {
+  .row-2,
+  .row-3 {
+    grid-template-columns : 1fr;
+  }
+}
+
+/* Form error message */
+.form-error {
+  background    : rgba(239, 68, 68, 0.1);
+  color         : var(--danger);
+  border-radius : 10px;
+  padding       : 0.75rem 1rem;
+  font-size     : 0.88rem;
+}
+
+/* Form footer with submit/cancel buttons */
+.form-footer {
+  display         : flex;
+  justify-content : flex-end;
+  gap             : 0.75rem;
+}
+
+
+/* ============================================================
+   9. RESPONSIVE DESIGN
+   Media queries ensure the layout adapts to mobile screens.
+   Requirement: "Make sure it looks good on phones and computers"
+   ============================================================ */
+
+/* Tablet and below */
+@media (max-width: 768px) {
+  /* Hide centre nav links on small screens — covered by scrollable nav */
+  .site-nav .nav-links {
+    display : none;
+  }
+
+  .site-nav {
+    padding : 0.8rem 1rem;
+  }
+
+  .site-nav .nav-logo {
+    font-size : 1.1rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  /* Reduce base font size slightly on very small screens */
+  html {
+    font-size : 15px;
+  }
+
+  /* Stack nav actions */
+  .site-nav .nav-actions {
+    gap : 0.5rem;
+  }
+
+  /* Full-width buttons on mobile */
+  .btn-primary,
+  .btn-ghost {
+    width           : 100%;
+    justify-content : center;
+  }
+
+  /* Recipe grid becomes single column */
+  .recipe-grid {
+    grid-template-columns : 1fr;
+  }
+}
